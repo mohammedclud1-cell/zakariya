@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم – تقييم عرض البحر</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="p2">
+
+<div class="hero"><div class="wrap"><span class="badge">تقييم المسار</span>
+<h1>🏅 تقييم عرض البحر</h1><p>سؤال واحد يقيس ما تعلمته في مسارك. اقرأ التغذية الراجعة بعد كل محاولة؛ فهي تخبرك لماذا وأين تراجع.</p></div></div>
+<main class="wrap">
+<div id="q"></div>
+<div class="card sand"><h3>التنقل</h3><div class="row">
+<a class="btn ghost" href="index.html">↩ راجع النشاط: محاكي الشراع</a><a class="btn ghost" href="../path1/index.html">ميناء القوى</a><a class="btn ghost" href="../path3/index.html">هيرات اللؤلؤ</a>
+<a class="btn ghost" href="../index.html">🗺️ خريطة الرحلة</a></div></div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/art.js"></script>
+<script>
+Nak.topbar("تقييم");
+var Q={"stem": "أجرت مريم في محاكي الشراع تجربتين، وكانت المنارة نقطة البداية في كل مرة. أيّ استنتاج صحيح؟", "options": [{"t": "السفينة في التجربة الثانية أسرع، لأنها قطعت مسافة أطول في الزمن نفسه.", "ok": true, "fb": "ممتاز! الزمن متساوٍ (5 ثوانٍ)، فالأسرع هو من قطع مسافة أطول: 45 مترًا أكثر من 20 مترًا. لاحظ أيضًا أن الدفع الأقوى ارتبط بسرعة أكبر."}, {"t": "السفينة في التجربة الأولى أسرع، لأن رقم المسافة فيها أصغر.", "ok": false, "fb": "انتبه: في الزمن نفسه، المسافة الأصغر تعني سرعة أقل. تلميح: أعد المهمة 2 وقارن موقعَي السفينة على المسطرة."}, {"t": "السفينتان بالسرعة نفسها، لأن الزمن واحد في التجربتين.", "ok": false, "fb": "الزمن واحد فعلًا، ولهذا نقارن المسافة: 45 لا تساوي 20. تلميح: راجع جدول نتائجك في المهمة 5."}, {"t": "لا نعرف إن كانت السفينة تحركت، لأن المنارة لم تتحرك.", "ok": false, "fb": "المنارة ثابتة، ولهذا هي نقطة مرجعية: تغيّر بُعد السفينة عنها دليل على أنها تحركت. تلميح: أعد المهمة 1."}], "table": [["التجربة", "قوة دفع الريح", "المسافة عن المنارة بعد 5 ثوانٍ"], ["الأولى", "ضعيفة", "20 مترًا"], ["الثانية", "قوية", "45 مترًا"]]};
+Q.figure=Art.svg(Art.sky()+Art.water(110,400,110)+'<rect x="0" y="96" width="40" height="124" fill="#F5E6C8"/>'+Art.lighthouse(22,112,.8)+Art.boat(130,145,.7,true)+Art.boat(260,195,.7,true,'#F2B33D')+Art.arrow(50,128,100,128,'#0B3C5D',4)+Art.arrow(50,178,228,178,'#0B3C5D',4)+Art.label(130,108,'التجربة الأولى: 20 م',13)+Art.label(300,160,'التجربة الثانية: 45 م',13),400,220,'سفينتان والمنارة');
+Nak.oneQuestion(document.getElementById("q"), Q, {
+  key:"quiz_path2", title:"سؤال التقييم",
+  successHtml:'<a class="btn coral" href="../goal/index.html">انتقل إلى ميدان القوى المعزّز 🎯</a>',
+  reviewHtml:'<a class="btn ghost" href="index.html">↩ راجع محاكي الشراع</a>'
+});
+</script>
+<footer class="f">النوخذة الصغير وقوى البحر • TCIT419 • زكريا محمد عبدالله القشار</footer>
+</body></html>

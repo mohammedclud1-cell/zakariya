@@ -1,0 +1,5 @@
+tools/epubcheck-5.1.0/
+tools/.plan_pages/
+__pycache__/
+*.pyc
+.DS_Store

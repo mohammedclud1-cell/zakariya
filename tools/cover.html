@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="http://localhost:8765/assets/css/theme.css">
+<style>
+body{margin:0;width:1200px;height:1800px;overflow:hidden;background:linear-gradient(180deg,#0B3C5D 0%,#1B7F8C 55%,#58B9C4 100%);font-family:var(--b);color:#fff}
+.t{position:absolute;top:110px;left:0;right:0;text-align:center}
+.t small{display:inline-block;background:#F2B33D;color:#0B3C5D;font-family:var(--h);font-weight:800;font-size:38px;border-radius:999px;padding:6px 34px}
+.t h1{font-family:var(--h);font-weight:800;font-size:132px;color:#fff;margin:34px 0 0;line-height:1.15;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.t h2{font-family:var(--h);font-weight:800;font-size:64px;color:#FFE8A8;margin:16px 0}
+.art{position:absolute;left:0;right:0;top:640px}
+.art svg{width:1200px;height:auto;display:block}
+.foot{position:absolute;bottom:0;left:0;right:0;background:#FFF9EF;color:#0B3C5D;padding:34px 60px;font-size:34px;line-height:1.6}
+.foot b{font-family:var(--h);font-size:40px}
+.pearls{position:absolute;top:560px;left:0;right:0;text-align:center;font-size:52px;letter-spacing:18px}
+</style></head><body>
+<div class="t"><small>العلوم • الصف الرابع الابتدائي • وحدة القوى</small><h1>النوخذة الصغير<br>وقوى البحر</h1><h2>درس «القوى والحركة» – كتاب تفاعلي</h2></div>
+<div class="art" id="art"></div>
+<div class="foot"><b>زكريا محمد عبدالله القشار</b> • 202206937 • الشعبة 1<br>TCIT419 تكنولوجيا التعليم الإبداعية • كلية محمد جابر الأنصاري للمعلمين – جامعة البحرين • 2026/2027</div>
+<script src="http://localhost:8765/assets/js/art.js"></script>
+<script>
+var A=Art;
+var inner='<rect width="400" height="300" fill="none"/>'+A.water(150,400,150)+A.island(345,150,1.3)+A.palm(350,150,.9)+A.lighthouse(40,150,1.1)
+ +A.gull(130,40,1.2)+A.gull(170,25,.9)+A.gull(290,55,1)+A.dhow(210,165,1.35)+A.arrow(60,95,150,95,'#F2B33D',6)
+ +A.fish(90,240,1.2)+A.fish(300,265,1,true)+A.pearl(170,270,9)+A.pearl(200,262,9)+A.pearl(230,270,9)+A.crab(330,285,.9);
+document.getElementById('art').innerHTML=A.svg(inner,400,300,'سفينة بحرينية تبحر قرب المنارة');
+</script></body></html>

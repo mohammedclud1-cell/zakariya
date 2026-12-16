@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>غوصة الهيرات الافتراضية – المسار الثالث</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../vendor/aframe.min.js"></script>
+<style>
+body{background:#0b2a4a}
+.vrbox{position:relative;height:62vh;min-height:360px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0;background:#0b3a66}
+.vrbox a-scene{position:absolute;inset:0;width:100%;height:100%}
+.go{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.go button{font:inherit;font-family:var(--h);font-weight:800;border:0;border-radius:12px;padding:8px 12px;background:#fff;color:var(--deep);cursor:pointer;min-height:44px}
+.go button.ok{background:var(--gold)}
+.log{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.log .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.log .tabs button{font:inherit;font-family:var(--h);font-weight:800;border:3px solid #dde6f5;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+.log .tabs button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.log .tabs button.ok::after{content:" ✔"}
+.dark h1,.dark h2,.dark h3{color:#fff}
+details.info{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin:12px 0}
+details.info summary{cursor:pointer;font-family:var(--h);font-weight:800;color:var(--deep)}
+.howto{color:#d9ecff;font-size:.95rem}
+</style>
+</head>
+<body class="p3">
+<div class="hero"><div class="wrap">
+  <span class="badge">المسار الثالث • المستوى المرتفع (أكثر من 75 درجة) • محتوى إثرائي</span>
+  <h1>🐚 غوصة الهيرات الافتراضية</h1>
+  <p>قديمًا كان الغوّاص البحريني يربط <b>حجرًا</b> بقدمه لينزل بسرعة إلى هيرات اللؤلؤ، ويبقى <b>السيب</b> على السفينة ممسكًا بالحبل ليسحبه إلى السطح. انزل معه في الواقع الافتراضي واكتشف <b>قوى جديدة</b>: الجاذبية، والوزن، والقوى المتزنة وغير المتزنة.</p>
+  <button class="speak" data-say="قديما كان الغواص البحريني يربط حجرا بقدمه لينزل بسرعة إلى هيرات اللؤلؤ، ويبقى السيب على السفينة ممسكا بالحبل ليسحبه إلى السطح. انزل معه في الواقع الافتراضي واكتشف قوى جديدة.">🔊 اسمع</button>
+</div></div>
+<main class="wrap">
+  <details class="info"><summary>📋 معلومات النشاط وأدوار المعلم والتلميذ</summary>
+    <p><b>سؤال الاستقصاء:</b> لماذا كان الغوّاص يربط حجرًا بقدمه؟ ولماذا يحتاج إلى السيب؟</p>
+    <p><b>الاستراتيجية:</b> الاستقصاء الموجّه (سؤال ← تجربة ← ملاحظة ← استنتاج). <b>التقنية:</b> واقع افتراضي عبر الويب (A-Frame) بزاوية 360°، يعمل مع نظارة VR الكرتونية.</p>
+    <div class="roles"><div><b>👩‍🏫 دور المعلم</b><ul><li>يطرح سؤال الاستقصاء قبل الدخول.</li><li>يطرح أسئلة تحفيز: «ماذا لو كان السحب أكبر؟».</li><li>يناقش استنتاجات سجلّ الغوّاص ويصحّح التصورات.</li><li>يربط الاستنتاجات باتجاه القوة ومقدارها وأثرها.</li></ul></div>
+    <div><b>🧒 دورك أنت</b><ul><li>استكشف البيئة وانظر حولك 360°.</li><li>أجرِ التجربة بالأزرار المضيئة داخل المشهد.</li><li>لاحظ الأسهم وطولها وحركة الغوّاص.</li><li>اكتب استنتاجك في سجلّ الغوّاص.</li></ul></div></div>
+  </details>
+  <p class="howto">🖱️ <b>على الحاسوب:</b> اسحب المشهد بالفأرة لتنظر حولك، واضغط الأزرار المضيئة. 📱 <b>على الهاتف:</b> حرّك الهاتف أو اسحب بإصبعك. 🥽 <b>مع النظارة:</b> اضغط زر النظارة أسفل المشهد، وانظر إلى الزر ثانية ونصف ليُضغط.</p>
+  <div class="go" id="goto"><button data-s="0">1 حجر الغوص</button><button data-s="1">2 أثقل أم أخف؟</button><button data-s="2">3 شدّ السيب</button><button data-s="3">4 غوصة على القمر</button></div>
+  <div class="vrbox">
+    <a-scene embedded vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true" fog="type: exponential; color: #0e4a7a; density: 0.045" background="color: #0e4a7a" loading-screen="dotsColor: #F2B33D; backgroundColor: #0b3a66">
+      <a-assets></a-assets>
+      <a-entity id="rig" position="0 0 0">
+        <a-entity id="cam" camera position="0 1.6 0" look-controls="magicWindowTrackingEnabled: true; reverseMouseDrag: false" wasd-controls="enabled:false">
+          <a-entity id="gaze" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .clickable; enabled: false" position="0 0 -1"
+            geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025" material="color: #F2B33D; shader: flat" visible="false"></a-entity>
+        </a-entity>
+      </a-entity>
+      <a-entity cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-entity>
+      <a-entity light="type: ambient; color: #9fd3ff; intensity: 0.75"></a-entity>
+      <a-entity light="type: directional; color: #ffffff; intensity: 0.8" position="1 6 2"></a-entity>
+      <a-entity id="world"></a-entity>
+    </a-scene>
+  </div>
+  <div class="log" id="log"></div>
+</main>
+<footer class="f" style="color:#b8cde0">النوخذة الصغير وقوى البحر • المسار الثالث • TCIT419</footer>
+<script src="../assets/js/common.js"></script>
+<script src="vr.js"></script>
+</body>
+</html>

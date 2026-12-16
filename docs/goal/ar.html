@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ميدان القوى المعزّز – الواقع المعزز</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#000}
+body.mode3d{background:#cfeef2}
+html.modear,body.modear{background:transparent!important}
+#ui{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+#ui>*{pointer-events:auto}
+#top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:rgba(11,60,93,.88);color:#fff}
+#top a{color:#fff;text-decoration:none;font-family:var(--h);font-weight:800}
+#track{align-self:center;margin-top:8px;background:rgba(239,106,76,.95);color:#fff;border-radius:999px;padding:6px 14px;font-family:var(--h);font-weight:800;display:none}
+#sheet{background:rgba(255,249,239,.97);border-radius:22px 22px 0 0;max-height:48vh;overflow:auto;padding:10px 14px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#sheet.min{max-height:64px;overflow:hidden}
+.grip{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grip button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:4px 12px;font-family:var(--h);cursor:pointer}
+.tabs{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--h);font-weight:800;border:3px solid #f1d9c6;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tabs button.on{border-color:var(--coral);background:var(--coral);color:#fff}
+.tabs button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.tabs button.no{background:#f4c7c7}
+.q{margin:8px 0}
+.q b{font-family:var(--h);color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{font:inherit;font-size:.95rem;border:2px solid #e7d6c4;background:#fff;border-radius:12px;padding:6px 10px;cursor:pointer;min-height:40px}
+.chips button.on{border-color:var(--coral);background:#FFE9E2;font-weight:700}
+.chips.ev button{text-align:start;width:100%}
+.res{border-radius:14px;padding:10px;margin-top:8px}
+.res.ok{background:#EAF7F0;border:2px solid var(--ok)}
+.res.no{background:#FDEDED;border:2px solid var(--bad)}
+.res ul{margin:4px 0;padding-inline-start:18px}
+a-scene{position:fixed!important;inset:0}
+.agent{background:var(--sand);border-radius:12px;padding:6px 10px;margin:6px 0}
+</style>
+</head>
+<body class="pg">
+<div id="ui">
+  <div>
+    <div id="top"><a href="index.html">→ صفحة النشاط</a><span style="font-family:var(--h);font-weight:800">🎯 ميدان القوى</span><span class="pill">الصحيح: <b id="score">0</b>/4</span></div>
+    <div id="track">📷 وجّه الكاميرا نحو «بطاقة الميدان»</div>
+  </div>
+  <div id="sheet">
+    <div class="grip"><b style="font-family:var(--h);color:var(--deep)" id="stitle">الموقف 1</b><button id="minbtn">⬇ صغّر</button></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel"></div>
+  </div>
+</div>
+<script src="../assets/js/common.js"></script>
+<script>
+(function(){
+  var mode = /mode=3d/.test(location.search) ? "3d" : "ar";
+  document.body.classList.add(mode === "3d" ? "mode3d" : "modear"); document.documentElement.classList.add(mode === "3d" ? "mode3d" : "modear");
+  function load(src, cb){ var s=document.createElement("script"); s.src=src; s.onload=cb; s.onerror=function(){ alert("تعذّر تحميل الملف: "+src); }; document.head.appendChild(s); }
+  load("../vendor/aframe.min.js", function(){
+    function next(){ load("../assets/js/ar-label.js", function(){ build(); load("field.js", function(){}); }); }
+    if (mode === "ar") load("../vendor/aframe-ar.js", next); else next();
+  });
+  function build(){
+    var h;
+    if (mode === "ar") {
+      h = '<a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false" renderer="logarithmicDepthBuffer: true; alpha: true; antialias: true; colorManagement: true" ' +
+          'arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; cameraParametersUrl: ../vendor/ar-data/camera_para.dat; patternRatio: 0.5">' +
+          '<a-entity light="type: ambient; intensity: 0.8"></a-entity><a-entity light="type: directional; intensity: 0.7" position="1 3 2"></a-entity>' +
+          '<a-marker id="mk" type="pattern" url="../vendor/ar-data/patt.hiro" emitevents="true" smooth="true" smoothCount="6" smoothTolerance="0.01" smoothThreshold="3">' +
+          '<a-entity id="field" scale="0.5 0.5 0.5"></a-entity></a-marker><a-entity camera></a-entity></a-scene>';
+    } else {
+      h = '<a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false" background="color: #cfeef2" renderer="antialias: true; colorManagement: true">' +
+          '<a-entity light="type: ambient; intensity: 0.8"></a-entity><a-entity light="type: directional; intensity: 0.7" position="1 3 2"></a-entity>' +
+          '<a-entity geometry="primitive: plane; width: 8; height: 6" material="color: #c9a77c" rotation="-90 0 0" position="0 -0.02 0"></a-entity>' +
+          '<a-entity id="spin"><a-entity id="field"></a-entity></a-entity>' +
+          '<a-entity id="cam3d" camera="fov: 55" position="0 2.6 2.6" rotation="-44 0 0" look-controls="enabled: false"></a-entity></a-scene>';
+    }
+    document.body.insertAdjacentHTML("beforeend", h);
+    window.FIELD_MODE = mode;
+  }
+})();
+</script>
+</body>
+</html>

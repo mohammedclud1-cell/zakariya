@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النوخذة الصغير وقوى البحر – خريطة الرحلة</title>
+<meta name="description" content="درس رقمي تفاعلي في العلوم للصف الرابع: القوى والحركة – مشروع TCIT419">
+<link rel="stylesheet" href="assets/css/theme.css">
+<style>
+.map{position:relative;background:linear-gradient(#bfe7ec,#58B9C4 55%,#1B7F8C);border-radius:24px;padding:10px;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.stop{cursor:pointer}
+.stop text{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+.stops{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.st{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow);border-top:6px solid var(--accent)}
+.st b{font-family:var(--h);font-size:1.15rem;color:var(--deep)}
+.st small{display:block;color:#56707c}
+.done::after{content:" ✔";color:var(--ok);font-weight:800}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">العلوم • الصف الرابع • وحدة القوى</span>
+    <h1>⛵ النوخذة الصغير وقوى البحر</h1>
+    <p>أنت اليوم <b>نوخذة صغير</b> على سفينة بحرينية خشبية في رحلة الغوص على اللؤلؤ. ستكتشف كيف <b>تدفع</b> الريح الشراع، وكيف <b>يسحب</b> البحّار الحبل، وكيف تغيّر القوة حركة الأجسام. اتبع خريطة الرحلة من البوصلة حتى ميدان القوى.</p>
+    <button class="speak" data-say="أهلًا بك يا نوخذة. ابدأ ببوصلة النوخذة، وهي اختبار قصير يحدد الطريق المناسب لك. بعدها تُبحر في مسارك، ثم نلتقي جميعًا في ميدان القوى المعزز.">🔊 اسمع الترحيب</button>
+  </div>
+</div>
+<main class="wrap">
+  <div id="status" class="note" style="display:none"></div>
+
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 900 300">
+      <path d="M90 230 C 220 240 260 120 380 150 S 560 250 660 170 S 800 90 840 120" stroke="#FFF9EF" stroke-width="6" stroke-dasharray="14 12" fill="none"/>
+      <g id="m-art"></g>
+    </svg>
+  </div>
+
+  <h2 style="margin-top:22px">محطات الرحلة</h2>
+  <div class="stops">
+    <a class="st" href="diagnostic/index.html" id="s-diag"><b>🧭 1. بوصلة النوخذة</b><small>اختبار تشخيصي: 20 سؤالًا – 100 درجة. يحدد مسارك.</small></a>
+    <a class="st p1" href="path1/index.html" id="s-p1"><b>⚓ 2أ. ميناء القوى</b><small>المسار الأول (أقل من 25 درجة): لعبة ومغامرة بالصوت والصورة.</small></a>
+    <a class="st p2" href="path2/index.html" id="s-p2"><b>🌊 2ب. عرض البحر</b><small>المسار الثاني (25 – 75 درجة): محاكي الشراع والتجارب.</small></a>
+    <a class="st p3" href="path3/index.html" id="s-p3"><b>🐚 2ج. هيرات اللؤلؤ</b><small>المسار الثالث (أكثر من 75 درجة): غوصة في الواقع الافتراضي.</small></a>
+    <a class="st pg" href="goal/index.html" id="s-goal"><b>🎯 3. ميدان القوى المعزّز</b><small>نشاط الهدف للجميع بالواقع المعزز (WebAR).</small></a>
+    <a class="st pg" href="goal/quiz.html" id="s-goalq"><b>🏅 4. تقييم الهدف</b><small>سؤال المحقق البحري.</small></a>
+  </div>
+
+  <div class="card sand" style="margin-top:20px">
+    <h3>تقييمات المسارات</h3>
+    <div class="row">
+      <a class="btn ghost" href="path1/quiz.html">تقييم ميناء القوى</a>
+      <a class="btn ghost" href="path2/quiz.html">تقييم عرض البحر</a>
+      <a class="btn ghost" href="path3/quiz.html">تقييم هيرات اللؤلؤ</a>
+      <a class="btn gold" href="marker/index.html">🖨️ بطاقة الميدان (للطباعة)</a>
+    </div>
+  </div>
+</main>
+<footer class="f">مشروع مقرر TCIT419 – تكنولوجيا التعليم الإبداعية • كلية محمد جابر الأنصاري للمعلمين – جامعة البحرين • إعداد: زكريا محمد عبدالله القشار</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/art.js"></script>
+<script>
+Nak.topbar("النوخذة الصغير");
+(function(){
+  var A=Art, m=document.getElementById("m-art");
+  m.innerHTML = A.house(90,215,.7)+A.label(90,262,"الميناء",20,"#0B3C5D")+
+    A.dhow(250,190,.55)+A.lighthouse(470,215,.8)+A.island(660,200,.9)+A.label(660,240,"الهيرات",20,"#0B3C5D")+
+    A.pearl(820,120,16)+A.pearl(845,140,10)+A.label(830,175,"الميدان",20,"#0B3C5D")+A.gull(380,60,1)+A.gull(560,40,.8);
+  var d=Nak.get("diagnostic"); var s=document.getElementById("status");
+  var names={path1:"ميناء القوى",path2:"عرض البحر",path3:"هيرات اللؤلؤ"};
+  if(d){ s.style.display="block"; s.innerHTML="آخر نتيجة لك في البوصلة: <b>"+d.score+" / 100</b> ← مسارك: <b>"+names[d.band]+"</b>. "+
+     '<a href="'+({path1:"path1/index.html",path2:"path2/index.html",path3:"path3/index.html"})[d.band]+'">تابع رحلتك</a>';
+     document.getElementById("s-diag").classList.add("done"); }
+  [["quiz_path1","s-p1"],["quiz_path2","s-p2"],["quiz_path3","s-p3"],["quiz_goal","s-goalq"],["goal_ar","s-goal"]].forEach(function(p){ if(Nak.get(p[0])) document.getElementById(p[1]).classList.add("done"); });
+})();
+</script>
+</body>
+</html>

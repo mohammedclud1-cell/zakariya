@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم – تقييم ميناء القوى</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="p1">
+
+<div class="hero"><div class="wrap"><span class="badge">تقييم المسار</span>
+<h1>🏅 تقييم ميناء القوى</h1><p>سؤال واحد يقيس ما تعلمته في مسارك. اقرأ التغذية الراجعة بعد كل محاولة؛ فهي تخبرك لماذا وأين تراجع.</p></div></div>
+<main class="wrap">
+<div id="q"></div>
+<div class="card sand"><h3>التنقل</h3><div class="row">
+<a class="btn ghost" href="index.html">↩ راجع النشاط: ميناء القوى</a><a class="btn ghost" href="../path2/index.html">عرض البحر</a><a class="btn ghost" href="../path3/index.html">هيرات اللؤلؤ</a>
+<a class="btn ghost" href="../index.html">🗺️ خريطة الرحلة</a></div></div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/art.js"></script>
+<script>
+Nak.topbar("تقييم");
+var Q={"stem": "انظر إلى الصورة: يقف النوخذة الصغير على يمين صندوق اللؤلؤ، والسفينة على يسار الصندوق. يريد أن يوصل الصندوق إلى السفينة وهو في مكانه. ماذا يفعل، وماذا يحدث للصندوق؟", "options": [{"t": "يدفع الصندوق، فيتحرك الصندوق نحو اليسار ويقترب من السفينة.", "ok": true, "fb": "أحسنت! الدفع يُبعد الصندوق عنك، فيتحرك نحو اليسار حيث السفينة، ويتغيّر موقعه فيقترب منها."}, {"t": "يسحب الصندوق، فيتحرك الصندوق نحو اليسار ويقترب من السفينة.", "ok": false, "fb": "انتبه: السحب يقرّب الصندوق إليك أنت، لا إلى السفينة. النوخذة على يمين الصندوق، فالسحب يحرّك الصندوق نحو اليمين بعيدًا عن السفينة. تلميح: أعد محطة «ادفع أو اسحب»."}, {"t": "يدفع الصندوق، فيبقى الصندوق في مكانه لأنه ثقيل.", "ok": false, "fb": "الدفع يحرّك الجسم الساكن؛ لو بقي في مكانه لما تغيّر موقعه. تلميح: تذكّر عربة اللؤلؤ في المحطة الرابعة."}, {"t": "ينظر إلى الصندوق، فيتحرك الصندوق وحده نحو السفينة.", "ok": false, "fb": "الجسم الساكن لا يتحرك وحده؛ يحتاج إلى دفع أو سحب. تلميح: أعد محطة «ادفع أو اسحب»."}]};
+Q.figure=Art.svg(Art.sky()+Art.ground(180)+Art.dhow(70,180,.75)+Art.box(220,182,80,56)+Art.person(300,182,1.2,'#1B7F8C','stand')+Art.label(70,212,'السفينة',15)+Art.label(300,212,'النوخذة',15),400,220,'النوخذة على يمين الصندوق والسفينة على يساره');
+Nak.oneQuestion(document.getElementById("q"), Q, {
+  key:"quiz_path1", title:"سؤال التقييم",
+  successHtml:'<a class="btn coral" href="../goal/index.html">انتقل إلى ميدان القوى المعزّز 🎯</a>',
+  reviewHtml:'<a class="btn ghost" href="index.html">↩ راجع ميناء القوى</a>'
+});
+</script>
+<footer class="f">النوخذة الصغير وقوى البحر • TCIT419 • زكريا محمد عبدالله القشار</footer>
+</body></html>

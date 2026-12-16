@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم – تقييم هيرات اللؤلؤ</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="p3">
+
+<div class="hero"><div class="wrap"><span class="badge">تقييم المسار</span>
+<h1>🏅 تقييم هيرات اللؤلؤ</h1><p>سؤال واحد يقيس ما تعلمته في مسارك. اقرأ التغذية الراجعة بعد كل محاولة؛ فهي تخبرك لماذا وأين تراجع.</p></div></div>
+<main class="wrap">
+<div id="q"></div>
+<div class="card sand"><h3>التنقل</h3><div class="row">
+<a class="btn ghost" href="index.html">↩ راجع النشاط: غوصة الهيرات</a><a class="btn ghost" href="../path1/index.html">ميناء القوى</a><a class="btn ghost" href="../path2/index.html">عرض البحر</a>
+<a class="btn ghost" href="../index.html">🗺️ خريطة الرحلة</a></div></div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/art.js"></script>
+<script>
+Nak.topbar("تقييم");
+var Q={"stem": "في نهاية الغوصة، يشدّ السيب حبل الغوّاص إلى الأعلى بقوة تساوي تمامًا سحب الجاذبية للغوّاص إلى الأسفل، وكان الغوّاص ثابتًا في الماء. ماذا يحدث للغوّاص؟", "options": [{"t": "يصعد إلى الأعلى، لأن السيب يسحب الحبل.", "ok": false, "fb": "السيب يسحب فعلًا، لكن الجاذبية تسحب بالمقدار نفسه في الاتجاه المعاكس. تلميح: أعد المحطة 3 واجعل السهمين متساويين."}, {"t": "ينزل إلى القاع، لأن الجاذبية تسحب الأجسام دائمًا إلى الأسفل.", "ok": false, "fb": "الجاذبية تسحب دائمًا، لكن هنا توجد قوة أخرى مساوية لها في الاتجاه المعاكس. تلميح: راقب السهمين في المحطة 3."}, {"t": "يبقى ثابتًا في مكانه، لأن القوتين متساويتان ومتعاكستان (متزنتان).", "ok": true, "fb": "رائع! القوتان المتزنتان لا تغيّران حالة الجسم الحركية؛ كان ثابتًا فيبقى ثابتًا. لو زاد شدّ السيب لأصبحت القوى غير متزنة وصعد الغوّاص."}, {"t": "يتحرك يمينًا ويسارًا، لأن القوتين تتصارعان.", "ok": false, "fb": "القوتان في خط واحد (أعلى وأسفل)، ولا توجد قوة جانبية. تلميح: انظر إلى اتجاه السهمين في المحطة 3."}]};
+Q.figure=Art.svg('<rect width="400" height="220" fill="#123a6b"/>'+Art.dhow(200,40,.4)+'<line x1="200" y1="48" x2="200" y2="130" stroke="#F5E6C8" stroke-width="3"/>'+Art.person(200,180,1,'#EF6A4C','pullDown')+Art.arrow(240,150,240,80,'#6FD3E0',7)+Art.arrow(160,110,160,180,'#F2B33D',7)+Art.label(300,105,'شدّ السيب',15,'#6FD3E0')+Art.label(95,150,'سحب الجاذبية',15,'#F2B33D'),400,220,'غواص تؤثر فيه قوتان متساويتان');
+Nak.oneQuestion(document.getElementById("q"), Q, {
+  key:"quiz_path3", title:"سؤال التقييم",
+  successHtml:'<a class="btn coral" href="../goal/index.html">انتقل إلى ميدان القوى المعزّز 🎯</a>',
+  reviewHtml:'<a class="btn ghost" href="index.html">↩ راجع غوصة الهيرات</a>'
+});
+</script>
+<footer class="f">النوخذة الصغير وقوى البحر • TCIT419 • زكريا محمد عبدالله القشار</footer>
+</body></html>

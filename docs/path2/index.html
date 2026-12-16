@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي الشراع – المسار الثاني</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+.sim{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px;border:4px solid var(--foam)}
+.sim svg{width:100%;height:auto;display:block;border-radius:14px}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.hud .pill{background:var(--deep);color:#fff;font-family:var(--h);font-size:1.05rem}
+.ctrl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;font:inherit;font-family:var(--h);font-weight:800;border:3px solid var(--foam);background:#fff;border-radius:12px;padding:8px;cursor:pointer;min-height:46px}
+.seg button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.mission{border-top-color:var(--gold)}
+.poe{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.poe span{padding:4px 12px;border-radius:999px;background:#eef5f7;font-family:var(--h);font-weight:800;color:#7b939d}
+.poe span.on{background:var(--gold);color:var(--deep)}
+.poe span.ok{background:var(--ok);color:#fff}
+.mlist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.mlist span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--foam);font-family:var(--h);font-weight:800}
+.mlist span.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mlist span.ok{background:var(--gold);border-color:var(--gold)}
+details.info{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin:12px 0}
+details.info summary{cursor:pointer;font-family:var(--h);font-weight:800;color:var(--deep)}
+</style>
+</head>
+<body class="p2">
+<div class="hero"><div class="wrap">
+  <span class="badge">المسار الثاني • المستوى المتوسط (25 – 75 درجة)</span>
+  <h1>🌊 محاكي الشراع: سباق عرض البحر</h1>
+  <p>أنت عالِم البحر اليوم! في كل مهمة: <b>تنبّأ</b> بما سيحدث، ثم <b>أبحر ولاحظ</b> المسافة والزمن، ثم <b>فسّر</b> النتيجة. تُسجَّل تجاربك في جدول تلقائيًا.</p>
+  <button class="speak" data-say="أنت عالم البحر اليوم. في كل مهمة تنبأ بما سيحدث، ثم أبحر ولاحظ المسافة والزمن، ثم فسر النتيجة. تسجل تجاربك في جدول تلقائيا.">🔊 اسمع</button>
+</div></div>
+<main class="wrap">
+  <details class="info"><summary>📋 معلومات النشاط وأدوار المعلم والتلميذ</summary>
+    <p><b>الاستراتيجية:</b> تنبّأ – لاحظ – فسّر (POE). <b>التقنية:</b> محاكاة رقمية تفاعلية مع مؤقّت ومسطرة ماء وجدول نتائج.</p>
+    <div class="roles"><div><b>👩‍🏫 دور المعلم</b><ul><li>يعرض المهمة الأولى أمام الصف.</li><li>يطلب كتابة التنبؤ قبل «أبحر».</li><li>يناقش الفرق بين التنبؤ والنتيجة.</li><li>يوجّه بأسئلة: «انظر إلى عمود الزمن…».</li></ul></div>
+    <div><b>🧒 دورك أنت</b><ul><li>اقرأ المهمة وتنبّأ قبل التجربة.</li><li>أبحر ولاحظ المسافة والزمن.</li><li>اقرأ الجدول وقارن.</li><li>فسّر النتيجة، وحاول مرة أخرى عند الخطأ.</li></ul></div></div>
+  </details>
+  <div class="mlist" id="mlist"></div>
+  <div class="card mission" id="mission"></div>
+  <div class="sim">
+    <svg id="sea" viewBox="0 0 400 210"></svg>
+    <div class="hud"><span class="pill">⏱️ الزمن: <b id="tm">0</b> ث</span><span class="pill">📏 البُعد عن المنارة: <b id="ds">0</b> م</span></div>
+    <div class="ctrl">
+      <div><b>💨 قوة دفع الريح</b><div class="seg" id="str"><button data-v="1">ضعيفة</button><button data-v="2">متوسطة</button><button data-v="3">قوية</button></div></div>
+      <div><b>🧭 الريح تهبّ من جهة</b><div class="seg" id="dir"><button data-v="1">المنارة</button><button data-v="-1">البحر المفتوح</button></div></div>
+      <div><b>🏁 نوع الرحلة</b><div class="seg" id="mode"><button data-v="time">5 ثوانٍ</button><button data-v="dist">100 متر</button></div></div>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn coral" id="go">⛵ أبحر</button><button class="btn ghost" id="reset">↺ أعد السفينة</button></div>
+  </div>
+  <div class="card"><h3>📊 جدول نتائجي</h3><table class="t" id="log"><tr><th>#</th><th>قوة الريح</th><th>تهبّ من جهة</th><th>الزمن (ث)</th><th>البُعد عن المنارة (م)</th></tr></table></div>
+</main>
+<footer class="f">النوخذة الصغير وقوى البحر • المسار الثاني • TCIT419</footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/art.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>

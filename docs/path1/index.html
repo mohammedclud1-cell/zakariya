@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميناء القوى – المسار الأول</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+.stage{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:12px;margin:14px 0;border:4px solid var(--sand)}
+.stage svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}
+.steps{display:flex;gap:6px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.steps span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--sand);font-family:var(--h);font-weight:800}
+.steps span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps span.ok{background:var(--gold);border-color:var(--gold)}
+.say{display:flex;gap:10px;align-items:flex-start;background:var(--sand);border-radius:16px;padding:12px}
+.say .who{font-size:2rem;line-height:1}
+.say p{margin:0;font-size:1.12rem}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.choice{font:inherit;font-family:var(--h);font-weight:800;padding:12px;border-radius:14px;border:3px solid var(--sand);background:#fff;cursor:pointer;min-height:52px}
+.choice.ok{border-color:var(--ok);background:#EAF7F0}.choice.no{border-color:var(--bad);background:#FDEDED}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.pc{background:#fff;border:3px solid #e8dcc2;border-radius:14px;padding:10px;text-align:center;cursor:pointer;font-weight:700}
+.pc .e{font-size:2rem;display:block}
+.pc.sel{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,130,43,.25)}
+.pc.done{opacity:.35;pointer-events:none}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.basket{border:3px dashed var(--accent);border-radius:18px;padding:12px;min-height:110px;text-align:center;background:#FFF7EA;cursor:pointer}
+.basket h4{margin:0 0 6px;font-family:var(--h);font-size:1.25rem;color:var(--deep)}
+.basket .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:1.4rem}
+.arrows{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px}
+.arrows button{height:64px;border-radius:16px;border:0;background:var(--accent);color:#fff;font-size:2rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.arrows button:active{transform:translateY(3px)}
+.glow{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.25}to{opacity:.85}}
+.badgeBig{font-size:5rem;text-align:center}
+details.info{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin:12px 0}
+details.info summary{cursor:pointer;font-family:var(--h);font-weight:800;color:var(--deep)}
+</style>
+</head>
+<body class="p1">
+<div class="hero"><div class="wrap">
+  <span class="badge">المسار الأول • المستوى المنخفض (أقل من 25 درجة)</span>
+  <h1>⚓ ميناء القوى: مغامرة النوخذة الصغير</h1>
+  <p>سفينة النوخذة الصغير تستعد للرحلة، لكن الميناء مزدحم! ساعده في خمس محطات، واجمع اللآلئ لتحصل على <b>شارة بحّار الميناء</b>.</p>
+  <button class="speak" data-say="سفينة النوخذة الصغير تستعد للرحلة، لكن الميناء مزدحم. ساعده في خمس محطات، واجمع اللآلئ لتحصل على شارة بحار الميناء. اضغط زر السماعة في كل محطة لتسمع التعليمات.">🔊 اسمع القصة</button>
+</div></div>
+<main class="wrap">
+  <details class="info"><summary>📋 معلومات النشاط وأدوار المعلم والتلميذ</summary>
+    <p><b>الاستراتيجية:</b> التعلّم باللعب مع السقالات المتدرّجة (أشاهد ← أجرّب بمساعدة ← أطبّق وحدي). <b>التقنية:</b> التلعيب وقصة رقمية تفاعلية بالصوت والرسوم.</p>
+    <div class="roles"><div><b>👩‍🏫 دور المعلم</b><ul><li>يهيّئ الجهاز والسماعات ويفتح هذه الصفحة.</li><li>يلاحظ من يكرر الخطأ في محطة ويقدّم مثالًا من الفصل.</li><li>يشجّع على استخدام زر التلميح 💡 أولًا.</li><li>يراجع الشارة ونتيجة التقييم.</li></ul></div>
+    <div><b>🧒 دورك أنت</b><ul><li>استمع للتعليمات 🔊 واقرأ الكلمات.</li><li>نفّذ المحطة بنفسك، واستخدم 💡 عند الحاجة.</li><li>قل ما فعلته: «دفعتُ العربة فابتعدت عني».</li><li>حاول مرة أخرى عند الخطأ.</li></ul></div></div>
+  </details>
+  <div class="steps" id="steps"></div>
+  <div id="game"></div>
+</main>
+<footer class="f">النوخذة الصغير وقوى البحر • المسار الأول • TCIT419</footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

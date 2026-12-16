@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة الميدان – للطباعة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+.cardwrap{display:flex;justify-content:center;margin:14px 0}
+.mcard{width:min(92vw,520px);aspect-ratio:1/1.15;background:#fff;border:6px dashed var(--sea);border-radius:22px;display:grid;
+  grid-template-rows:auto 1fr auto;grid-template-columns:auto 1fr auto;align-items:center;justify-items:center;padding:10px;gap:6px}
+.mcard .lab{font-family:var(--h);font-weight:800;color:var(--deep);font-size:1.05rem;background:var(--foam);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.mcard .side{writing-mode:vertical-rl}
+.mcard img{width:100%;max-width:340px;height:auto;display:block;image-rendering:pixelated}
+.tip{font-size:.95rem}
+@media print{ .noprint,.topbar,footer{display:none!important} body{background:#fff} .mcard{width:14cm;border-color:#999} }
+</style>
+</head>
+<body class="pg">
+<div class="hero noprint"><div class="wrap">
+  <span class="badge">أداة نشاط الهدف</span>
+  <h1>🖨️ بطاقة الميدان</h1>
+  <p>هذه البطاقة هي «أرض الميدان». حين توجّه الكاميرا نحوها تظهر فوقها السفينة والرصيف والمنارة والسوق.</p>
+</div></div>
+<main class="wrap">
+  <div class="cardwrap"><div class="mcard" id="card">
+    <span></span><span class="lab">⬆ الرصيف</span><span></span>
+    <span class="lab side">السوق</span>
+    <img src="hiro.png" alt="علامة الواقع المعزز (Hiro)">
+    <span class="lab side">المنارة</span>
+    <span></span><span class="lab">⬇ البحر المفتوح (أنت هنا)</span><span></span>
+  </div></div>
+  <div class="card noprint">
+    <h3>كيف أستخدم البطاقة؟</h3>
+    <ul class="tip">
+      <li>اطبع هذه الصفحة على ورقة A4 (أو افتح البطاقة على شاشة جهاز آخر كحاسوب أو جهاز لوحي).</li>
+      <li>ضع البطاقة مستوية على الطاولة، وكلمة «البحر المفتوح» قريبة منك.</li>
+      <li>لا تقصّ الإطار الأسود ولا تطوِ البطاقة، وابتعد عن الإضاءة اللامعة فوقها.</li>
+      <li>افتح نشاط «ميدان القوى» على الهاتف، واسمح بالكاميرا، ثم وجّهها نحو البطاقة من مسافة 25–40 سم.</li>
+    </ul>
+    <div class="row">
+      <button class="btn gold" onclick="print()">🖨️ اطبع البطاقة</button>
+      <a class="btn" href="hiro.png" download>⬇️ نزّل صورة العلامة</a>
+      <a class="btn coral" href="../goal/index.html">🎯 إلى نشاط الهدف</a>
+    </div>
+  </div>
+</main>
+<footer class="f noprint">النوخذة الصغير وقوى البحر • بطاقة الميدان • العلامة: Hiro من مشروع AR.js (رخصة MIT)</footer>
+<script src="../assets/js/common.js"></script>
+<script>Nak.topbar && Nak.topbar("بطاقة الميدان");</script>
+</body>
+</html>
