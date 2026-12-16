@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>جولة 360° في ميناء المحرّق – نشاط الهدف</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../vendor/aframe.min.js"></script>
+<script src="../assets/js/ar-label.js"></script>
+<style>
+.vrbox{position:relative;height:62vh;min-height:360px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0;background:#A9DDF3}
+.vrbox a-scene{position:absolute;inset:0;width:100%;height:100%}
+.go{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.go button{font:inherit;font-family:var(--h);font-weight:800;border:2px solid #dde6f5;border-radius:12px;padding:8px 12px;background:#fff;color:var(--deep);cursor:pointer;min-height:44px}
+.go button.ok{background:var(--gold);border-color:var(--gold)}
+.obj{background:var(--sand);border-radius:16px;padding:12px 14px;border-inline-start:8px solid var(--coral)}
+.panel{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.panel .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.panel .tabs button{font:inherit;font-family:var(--h);font-weight:800;border:3px solid #dde6f5;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;min-height:40px}
+.panel .tabs button.on{border-color:var(--coral);background:var(--coral);color:#fff}
+.panel .tabs button.ok::after{content:" ✔"}
+.grp{margin:10px 0}
+.grp h4{margin:0 0 6px;font-family:var(--h);color:var(--deep)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;border:2px solid #cfe0ea;background:#f7fbfd;border-radius:12px;padding:6px 12px;cursor:pointer;min-height:42px}
+.chips button.sel{border-color:var(--sea);background:var(--sea);color:#fff}
+.chips button.bad{border-color:var(--coral);background:#ffe6df;color:#8a2a14}
+.chips button.good{border-color:#2e9e5b;background:#e3f6ea;color:#14532d}
+.hint{background:#fff4dc;border-radius:12px;padding:8px 12px;margin:4px 0}
+details.info{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin:12px 0}
+details.info summary{cursor:pointer;font-family:var(--h);font-weight:800;color:var(--deep)}
+</style>
+</head>
+<body class="pg">
+<div class="hero"><div class="wrap">
+  <span class="badge">نشاط الهدف • الخطوة الأولى: بيئة غامرة 360°</span>
+  <h1>🌐 جولة 360° في ميناء المحرّق</h1>
+  <p>أنت الآن واقف على رصيف الميناء يا نوخذة! انظر حولك في كل الاتجاهات: أمامك ويمينك وخلفك ويسارك أربعة مواقف بحرية. شاهد كل موقف، ثم <b>ميّز</b> القوة: هل هي دفع أم سحب؟ ما اتجاهها؟ ما مقدارها؟ وما أثرها في الحركة؟ وما دليلك؟</p>
+  <button class="speak" data-say="أنت الآن واقف على رصيف الميناء يا نوخذة. انظر حولك في كل الاتجاهات. أمامك ويمينك وخلفك ويسارك أربعة مواقف بحرية. شاهد كل موقف، ثم ميز القوة: هل هي دفع أم سحب؟ ما اتجاهها؟ ما مقدارها؟ وما أثرها في الحركة؟">🔊 اسمع</button>
+</div></div>
+<main class="wrap">
+  <div class="obj"><b>🎯 هدف الدرس:</b> <span id="objtext">أن يميّز التلميذ، في مواقف حركية يشاهدها في بيئة غامرة بزاوية 360° وبتقنية الواقع المعزز عبر الويب (WebAR)، نوعَ القوة المؤثرة (دفع أو سحب) واتجاهها ومقدارها (صغيرة أو كبيرة) وأثرها في حركة الجسم (يبدأ الحركة، يسرع، يبطئ ويتوقف، يغيّر اتجاهه)، مستندًا إلى دليل من ملاحظته، تمييزًا صحيحًا في ثلاثة مواقف على الأقل من أربعة، خلال 25 دقيقة.</span></div>
+  <details class="info"><summary>📋 معلومات الخطوة وأدوار المعلم والتلميذ</summary>
+    <p><b>الزمن:</b> 10 دقائق (تدريب على التمييز)، ثم 15 دقيقة في ميدان الواقع المعزز (التحقق والإتقان).</p>
+    <p><b>التقنية الغامرة:</b> بيئة افتراضية بزاوية 360° عبر الويب (A-Frame) تعمل في المتصفح، وتدعم النظارة الكرتونية وحركة الهاتف.</p>
+    <p><b>الاستراتيجية:</b> الاستقصاء القائم على الدليل (ادّعاء – دليل – تفسير)، مع تغذية راجعة فورية وتلميح عند الخطأ.</p>
+    <div class="roles"><div><b>👩‍🏫 دور المعلم</b><ul><li>يعرض الجولة على الشاشة وينمذج الموقف الأول: «أين كانت السفينة؟ ماذا حدث للآلئ؟».</li><li>يطلب من التلاميذ الالتفات 360° والبحث عن المواقف الأربعة.</li><li>يتجوّل ويسأل: «ما دليلك؟» دون أن يعطي الإجابة.</li><li>يلاحظ لوحة النتيجة ويوجّه التلاميذ إلى ميدان الواقع المعزز.</li></ul></div>
+    <div><b>🧒 دورك أنت</b><ul><li>تلتفت حولك 360° (حرّك الهاتف أو اسحب المشهد).</li><li>تضغط «▶ شاهد» وتراقب آثار اللآلئ خلف الجسم.</li><li>تميّز نوع القوة واتجاهها ومقدارها وأثرها، وتختار دليلك.</li><li>تقرأ التغذية الراجعة وتصحّح، ثم تنتقل إلى ميدان الواقع المعزز.</li></ul></div></div>
+  </details>
+  <p>🖱️ <b>على الحاسوب:</b> اسحب المشهد بالفأرة لتنظر حولك. 📱 <b>على الهاتف:</b> حرّك الهاتف أو اسحب بإصبعك. 🥽 <b>مع النظارة:</b> اضغط زر النظارة، وانظر إلى الزر ثانية ونصف ليُضغط.</p>
+  <div class="go" id="goto"><button data-s="0">1 أمامك: دفعة الريح</button><button data-s="1">2 يمينك: حبل الصيّاد</button><button data-s="2">3 خلفك: إطار الرصيف</button><button data-s="3">4 يسارك: سلّة الغوّاص</button></div>
+  <div class="vrbox">
+    <a-scene embedded vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true" background="color: #A9DDF3" fog="type: linear; color: #cfeaf6; near: 25; far: 70" loading-screen="dotsColor: #EF6A4C; backgroundColor: #0B3C5D">
+      <a-entity id="rig">
+        <a-entity id="cam" camera position="0 1.6 0" look-controls="magicWindowTrackingEnabled: true" wasd-controls="enabled:false">
+          <a-entity id="gaze" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .clickable; enabled: false" position="0 0 -1"
+            geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025" material="color: #EF6A4C; shader: flat" visible="false"></a-entity>
+        </a-entity>
+      </a-entity>
+      <a-entity cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-entity>
+      <a-entity light="type: ambient; color: #ffffff; intensity: 0.75"></a-entity>
+      <a-entity light="type: directional; color: #fff6df; intensity: 0.9" position="3 8 2"></a-entity>
+      <a-entity id="world"></a-entity>
+    </a-scene>
+  </div>
+  <div class="panel" id="panel"></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><a class="btn coral" href="index.html">🎯 الخطوة الثانية: ميدان الواقع المعزز</a><a class="btn ghost" href="../index.html">🗺️ خريطة الرحلة</a></div>
+</main>
+<footer class="f">النوخذة الصغير وقوى البحر • نشاط الهدف – جولة 360° • TCIT419</footer>
+<script src="../assets/js/common.js"></script>
+<script src="harbor360.js"></script>
+</body>
+</html>

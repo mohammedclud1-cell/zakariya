@@ -26,6 +26,8 @@ await p.evaluate(()=>{window.__dive&&__dive.face&&__dive.face(2)});await p.waitF
 await p.close();
 for(const [pid,n,wrong] of [['path1','09_تقييم_المسار1_تغذية_خطأ',1],['path2','10_تقييم_المسار2_تغذية_صواب',0],['path3','11_تقييم_المسار3_تغذية_خطأ',0]]){
  p=await page();await p.goto(U+pid+'/quiz.html');await p.waitForTimeout(600);await p.locator('.opt').nth(wrong).click();await p.waitForTimeout(900);await shot(p,n,true);await p.close();}
+p=await page(900,560);await p.goto(U+'goal/harbor360.html');await p.waitForTimeout(5000);await p.evaluate(()=>{__h360.face(0);__h360.play(0)});await p.waitForTimeout(2600);await p.locator('.vrbox').screenshot({path:OUT+'18_الهدف_جولة_360.png'});console.log('✓ 18');
+await p.waitForTimeout(1500);await p.evaluate(()=>{const S=__h360.sit;const w=JSON.parse(JSON.stringify(S[0].ans));w.mag='صغيرة';__h360.pick(0,w);});await p.waitForTimeout(500);await p.locator('#panel').screenshot({path:OUT+'19_الهدف_جولة_360_لوحة_التمييز.png'});console.log('✓ 19');await p.close();
 p=await page();await p.goto(U+'goal/index.html');await p.waitForTimeout(600);await shot(p,'12_نشاط_الهدف_الصفحة');await p.close();
 p=await page(900,700);await p.goto(U+'goal/ar.html?mode=3d');await p.waitForTimeout(4500);await p.click('#watch');await p.waitForTimeout(2500);await shot(p,'13_الهدف_معاينة_ثلاثية_الأبعاد');
 const pick=async(k,v)=>p.locator(`.chips[data-k="${k}"] button[data-v="${v}"]`).click();

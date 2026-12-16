@@ -40,10 +40,11 @@
   <h2 style="margin-top:22px">محطات الرحلة</h2>
   <div class="stops">
     <a class="st" href="diagnostic/index.html" id="s-diag"><b>🧭 1. بوصلة النوخذة</b><small>اختبار تشخيصي: 20 سؤالًا – 100 درجة. يحدد مسارك.</small></a>
-    <a class="st p1" href="path1/index.html" id="s-p1"><b>⚓ 2أ. ميناء القوى</b><small>المسار الأول (أقل من 25 درجة): لعبة ومغامرة بالصوت والصورة.</small></a>
-    <a class="st p2" href="path2/index.html" id="s-p2"><b>🌊 2ب. عرض البحر</b><small>المسار الثاني (25 – 75 درجة): محاكي الشراع والتجارب.</small></a>
-    <a class="st p3" href="path3/index.html" id="s-p3"><b>🐚 2ج. هيرات اللؤلؤ</b><small>المسار الثالث (أكثر من 75 درجة): غوصة في الواقع الافتراضي.</small></a>
-    <a class="st pg" href="goal/index.html" id="s-goal"><b>🎯 3. ميدان القوى المعزّز</b><small>نشاط الهدف للجميع بالواقع المعزز (WebAR).</small></a>
+    <a class="st p1" href="path1/index.html" id="s-p1"><b>⚓ 2أ. ميناء القوى</b><small>قبل الدرس – المسار الأول (أقل من 25 درجة): لعبة ومغامرة بالصوت والصورة.</small></a>
+    <a class="st p2" href="path2/index.html" id="s-p2"><b>🌊 2ب. عرض البحر</b><small>قبل الدرس – المسار الثاني (25 – 75 درجة): محاكي الشراع والتجارب.</small></a>
+    <a class="st p3" href="path3/index.html" id="s-p3"><b>🐚 2ج. هيرات اللؤلؤ</b><small>قبل الدرس – المسار الثالث (أكثر من 75 درجة): غوصة في الواقع الافتراضي.</small></a>
+    <a class="st pg" href="goal/harbor360.html" id="s-360"><b>🌐 3أ. جولة 360° في ميناء المحرّق</b><small>الدرس – نشاط الهدف للجميع: بيئة غامرة 360° تميّز فيها القوى.</small></a>
+    <a class="st pg" href="goal/index.html" id="s-goal"><b>🎯 3ب. ميدان القوى المعزّز</b><small>الدرس – نشاط الهدف للجميع بالواقع المعزز (WebAR).</small></a>
     <a class="st pg" href="goal/quiz.html" id="s-goalq"><b>🏅 4. تقييم الهدف</b><small>سؤال المحقق البحري.</small></a>
   </div>
 
@@ -72,7 +73,7 @@ Nak.topbar("النوخذة الصغير");
   if(d){ s.style.display="block"; s.innerHTML="آخر نتيجة لك في البوصلة: <b>"+d.score+" / 100</b> ← مسارك: <b>"+names[d.band]+"</b>. "+
      '<a href="'+({path1:"path1/index.html",path2:"path2/index.html",path3:"path3/index.html"})[d.band]+'">تابع رحلتك</a>';
      document.getElementById("s-diag").classList.add("done"); }
-  [["quiz_path1","s-p1"],["quiz_path2","s-p2"],["quiz_path3","s-p3"],["quiz_goal","s-goalq"],["goal_ar","s-goal"]].forEach(function(p){ if(Nak.get(p[0])) document.getElementById(p[1]).classList.add("done"); });
+  [["harbor360","s-360"],["quiz_path1","s-p1"],["quiz_path2","s-p2"],["quiz_path3","s-p3"],["quiz_goal","s-goalq"],["goal_ar","s-goal"]].forEach(function(p){ if(Nak.get(p[0])) document.getElementById(p[1]).classList.add("done"); });
 })();
 </script>
 </body>

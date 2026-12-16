@@ -91,5 +91,21 @@ for p in L["paths"]:
         "سؤال واحد يقيس ما تعلمته في مسارك. اقرأ التغذية الراجعة بعد كل محاولة؛ فهي تخبرك لماذا وأين تراجع."), encoding="utf-8")
 (SITE / "goal").mkdir(exist_ok=True)
 (SITE / "goal/quiz.html").write_text(quiz_page("goal", "تقييم الهدف: المحقّق البحري", L["goal"]["assessment"],
-    "حلّل تحليل زميلك: ابحث عن الخطأ الوحيد فيه واختر تصويبه مع السبب. هذا السؤال يقيس هدف الدرس مباشرة: تحليل الموقف الحركي."), encoding="utf-8")
+    "اكشف الخطأ في إجابة زميلك: ميّز العنصر الخاطئ الوحيد فيها واختر تصويبه مع السبب. هذا السؤال يقيس هدف الدرس مباشرة: تمييز عناصر القوة في موقف حركي جديد."), encoding="utf-8")
 print("site pages generated")
+
+# ---------- صندوق «مهارات مساري قبل الدرس» داخل صفحات المسارات ----------
+import re as _re
+for _p in L["paths"]:
+    _f = SITE / _p["id"] / "index.html"
+    _t = _f.read_text(encoding="utf-8")
+    _box = ('<!--skills-->\n  <details class="info" open><summary>🧭 مهارات مساري (قبل الدرس – حسب نتيجتي في الاختبار التشخيصي)</summary>'
+            '<p>هذا المسار يأتي <b>قبل الدرس</b>. وُجّهت إليه لأن درجتك في «بوصلة النوخذة» كانت ' + html.escape(_p["band"].split("–")[-1].strip()) +
+            '. بعد أن تتقن هذه المهارات تنتقل مع زملائك إلى نشاط الهدف.</p><ol>' +
+            "".join("<li>" + html.escape(x) + "</li>" for x in _p["skills"]) + '</ol></details>\n  <!--/skills-->')
+    if "<!--skills-->" in _t:
+        _t = _re.sub(r"<!--skills-->.*?<!--/skills-->", lambda m: _box, _t, flags=_re.S)
+    else:
+        _t = _t.replace('<main class="wrap">', '<main class="wrap">\n  ' + _box, 1)
+    _f.write_text(_t, encoding="utf-8")
+print("skills boxes ok")

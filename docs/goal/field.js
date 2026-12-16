@@ -232,19 +232,19 @@
     var s = SITS[cur], c = choice[cur];
     if (playing) return;
     if (!c.watched) { Nak.toast("شاهد الموقف أولًا ▶"); return; }
-    if (!c.type || !c.dir || !c.mag || !c.eff || !c.ev) { Nak.toast("أكمل التحليل: العناصر الأربعة والدليل."); return; }
+    if (!c.type || !c.dir || !c.mag || !c.eff || !c.ev) { Nak.toast("أكمل التمييز: العناصر الأربعة والدليل."); return; }
     var gF = { dir: DIRS[c.dir], mag: MAG[c.mag], type: c.type };
     onEnd = function () { feedback(); };
     play(true, gF, true);
     document.getElementById("check").disabled = true;
-    Nak.toast("قارن: السفينة الحقيقية (بنية) وسفينة تحليلك (ذهبية).");
+    Nak.toast("قارن: السفينة الحقيقية (بنية) وسفينة إجابتك (ذهبية).");
   }
   function feedback() {
     var s = SITS[cur], c = choice[cur], keys = ["type", "dir", "mag", "eff", "ev"], names = { type: "نوع القوة", dir: "الاتجاه", mag: "المقدار", eff: "الأثر", ev: "الدليل" };
     var ok = keys.map(function (k) { return c[k] === s.ans[k]; }), all = ok.every(Boolean);
     saved.tries[cur]++; if (all) saved.res[cur] = true; else if (saved.tries[cur] >= 2) saved.res[cur] = false;
     Nak.set("goal_ar", saved);
-    var h = '<div class="res ' + (all ? "ok" : "no") + '"><b>' + (all ? "✔ تحليل صحيح! تطابقت السفينتان." : "✘ في تحليلك ما يحتاج إلى تصويب؛ لاحظ الفرق بين السفينتين.") + "</b><ul>";
+    var h = '<div class="res ' + (all ? "ok" : "no") + '"><b>' + (all ? "✔ تمييز صحيح! تطابقت السفينتان." : "✘ في إجابتك ما يحتاج إلى تصويب؛ لاحظ الفرق بين السفينتين.") + "</b><ul>";
     keys.forEach(function (k, i) {
       if (all || saved.tries[cur] >= 2) h += "<li>" + (ok[i] ? "✅ " : "❌ ") + "<b>" + names[k] + ":</b> " + s.why[k] + "</li>";
       else h += "<li>" + (ok[i] ? "✅ <b>" + names[k] + "</b> صحيح." : "❌ <b>" + names[k] + "</b>: " + hint(k, s) + "</li>");
@@ -263,7 +263,7 @@
     var sc = score(), done = saved.res.every(function (x) { return x !== null; });
     if (sc >= 3) { Nak.set("goal_done", true); }
     return '<div class="res ' + (sc >= 3 ? "ok" : "no") + '" style="margin-top:10px"><b>' + (sc >= 3 ? "🏆 حققت الهدف: " : "📊 نتيجتك: ") + sc + " مواقف صحيحة من 4.</b> " +
-      (sc >= 3 ? "أنت محقّق بحري! شارك زميلك تحليلك لأحد المواقف (فكّر – زاوج – شارك)، ثم أجب عن سؤال تقييم الهدف." : done ? "الهدف 3 مواقف على الأقل. أعد المواقف من صفحة النشاط بزر «ابدأ من جديد»، وراجع التفسيرات." : "") +
+      (sc >= 3 ? "أنت محقّق بحري! شارك زميلك تمييزك لأحد المواقف (فكّر – زاوج – شارك)، ثم أجب عن سؤال تقييم الهدف." : done ? "الهدف 3 مواقف على الأقل. أعد المواقف من صفحة النشاط بزر «ابدأ من جديد»، وراجع التفسيرات." : "") +
       '<div class="row" style="margin-top:8px"><a class="btn coral" href="quiz.html">🏅 تقييم الهدف</a><a class="btn ghost" href="index.html">صفحة النشاط</a></div></div>';
   }
   var go = function () { resetScene(SITS[cur]); render(); };
