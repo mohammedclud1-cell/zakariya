@@ -84,6 +84,7 @@ def sec_analysis(doc):
     doc.h("المرحلة الأولى: التحليل التربوي والهدف", 1)
     doc.h("1. الهدف التعليمي (هدف واحد بمستوى عالٍ)", 2)
     doc.note("🎯 " + o["text"], fill="FFF4DC")
+    doc.p(o["techs_note"])
     doc.p("**المستوى المعرفي:** " + o["level"])
     doc.p("**لماذا هذا المستوى؟** " + o["level_why"])
     doc.h("2. فحص الهدف بمعايير SMART", 2)
