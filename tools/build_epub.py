@@ -320,8 +320,14 @@ planpdf = ROOT / "07_الخطة_التعليمية/الخطة_التعليمية
 tmp = ROOT / "tools/.plan_pages"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
 subprocess.run(["pdftoppm", "-r", "110", "-jpeg", str(planpdf), str(tmp / "pl")], check=True)
 pl = "".join('<div class="shot"><img src="%s" alt="الخطة التعليمية – صفحة %d"/></div>' % (image("plan%d" % i, f, 1200), i + 1) for i, f in enumerate(sorted(tmp.glob("*.jpg"))))
+pubplan = ROOT / "docs/plan"; pubplan.mkdir(exist_ok=True)
+shutil.copy(planpdf, pubplan / "lesson-plan.pdf")
+shutil.copy(planpdf.with_suffix(".docx"), pubplan / "lesson-plan.docx")
 build.append(page("p18_plan.xhtml", "الخطة التعليمية", "ac",
-    "<h1>🗂️ الخطة التعليمية</h1><p>الخطة مكتوبة في قالب الكلية المعتمد (معلومات عامة، معلومات الدرس، المحتوى، TPACK). الملفان Word وPDF مرفقان مع التسليم في مجلد «07_الخطة_التعليمية».</p>" + pl, 18))
+    "<h1>🗂️ الخطة التعليمية</h1><p>الخطة مكتوبة في قالب الكلية المعتمد (معلومات عامة، معلومات الدرس، المحتوى، TPACK)، وهي مرفقة بهذا الكتاب <b>رابطًا</b> يفتح ملفها كاملًا:</p>"
+    + link_block("📄 افتح الخطة التعليمية (PDF)", "plan/lesson-plan.pdf", "", "plan")
+    + link_block("📝 نسخة Word من الخطة", "plan/lesson-plan.docx")
+    + "<h2>معاينة سريعة لصفحات الخطة</h2>" + pl, 18))
 shutil.rmtree(tmp, ignore_errors=True)
 
 # 19 المراجع
