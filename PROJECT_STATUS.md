@@ -59,3 +59,5 @@
 - خادم محلي للمعاينة: `cd docs && python3 -m http.server 8765`
 - الاختبارات الآلية: `node tools/test_path1.js` (وكذلك path2، path3، goal3d، harbor360) مع Playwright
 - لقطات الأدوات: `node tools/shots_all.js <ملف-فيديو-y4m-للكاميرا>`
+
+- 17/12/2026: أُعيد إنشاء نموذج Google Forms (تشغيل ثانٍ للسكربت)، واستُبدل رابط الطالب في config.json وأُعيد البناء (EPUBCheck: 0 أخطاء). أُضيفت دالة fixPoints لإصلاح الدرجات (5 لكل سؤال = 100)؛ نتيجة تشغيلها لم تُؤكَّد بعد.
