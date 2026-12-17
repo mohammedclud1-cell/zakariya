@@ -171,7 +171,7 @@ build.append(page("p01_cover.xhtml", "الغلاف وبيانات الطالب �
     '<div class="cover"><img src="../images/cover.jpg" alt="غلاف كتاب النوخذة الصغير وقوى البحر"/></div>' +
     "<h1>النوخذة الصغير وقوى البحر</h1>" +
     tbl(esc_rows([["البند", "البيانات"], ["اسم الطالب", s["name"]], ["الرقم الجامعي", s["id"]], ["الشعبة", s["section"]],
-                  ["المقرر", c["code"] + " – " + c["name"] + " (" + c["name_en"] + ")"], ["الكلية", c["college"]], ["الجامعة", c["university"]], ["الفصل الدراسي", c["semester"]]])), 1))
+                  ["المقرر", c["code"] + " – " + c["name"] + " (" + c["name_en"] + ")"], ["الكلية", c["college"]], ["الجامعة", c["university"]], ["الفصل الدراسي", c["semester"]]])), 0))
 
 # 2 بيانات التكليف
 build.append(page("p02_assignment.xhtml", "بيانات التكليف", "ac",
