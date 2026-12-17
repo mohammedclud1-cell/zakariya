@@ -266,6 +266,7 @@ for n, pid in enumerate(["path1", "path2", "path3"]):
     head = "المحتوى الإثرائي" if pid == "path3" else "المعرفة/المهارة المفقودة المتوقعة"
     body = ("<h1>%s</h1><p><b>%s</b> – مسار قبل الدرس مرتبط بنتيجتك في الاختبار التشخيصي</p>" % (E(p["name"]), E(p["band"])) +
             '<div class="card %s"><h2>🧭 مهارات مساري (قبل الدرس)</h2>%s</div>' % (cls, ul(p["skills"], True)) +
+            ('<div class="card %s"><h2>📘 جدول الفاقد المتوقع</h2><p>%s</p>%s</div>' % (cls, E(p["loss_note"]), tbl(esc_rows([["الرمز في الاختبار", "المعرفة/المهارة المفقودة المتوقعة", "السؤال الأصعب", "كيف يعالجها النشاط"]] + [list(r) for r in p["loss_table"]]))) if p.get("loss_table") else "") +
             '<div class="card %s"><h2>%s</h2><p>%s</p>%s</div>' % (cls, "📘 جدول الإثراء" if pid == "path3" else "📘 جدول الفاقد المتوقع", E(p["loss_intro"]), tbl(esc_rows([["الرمز في الاختبار", head, "أسئلة الاختبار", "كيف يعالجها النشاط"]] + [[r[0], r[1], S.path_qs(r[0]), r[2]] for r in p["table"]]))) +
             '<div class="card %s"><h2>🎮 النشاط: %s</h2><p><b>التقنية الغامرة:</b> %s</p><p><b>الاستراتيجية:</b> %s</p><p><b>لماذا؟</b> %s</p><p><b>كيف تتقدم:</b> %s</p></div>' % (cls, E(a["name"]), E(a["tech"]), E(a["strategy"]), E(a["why_tech"]), E(e["progress"])) +
             "".join(shot(k, f, cap) for k, f, cap in PSHOT[pid]) +
