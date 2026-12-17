@@ -58,7 +58,7 @@ h2{font-size:1.3em;color:#1B7F8C;margin:1em 0 .3em}
 h3{font-size:1.1em;margin:.8em 0 .2em}
 p{margin:.35em 0}
 a{color:#1B7F8C}
-.ribbon{display:block;margin:0 -5% .6em;padding:.35em 5%;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-weight:800;color:#fff;font-size:.9em}
+.ribbon{display:block;margin:0 0 .6em;padding:.35em .7em;border-radius:6px;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-weight:800;color:#fff;font-size:.9em}
 .ribbon.st{background:#EF6A4C}
 .ribbon.ac{background:#0B3C5D}
 .ribbon .no{float:left;opacity:.85}
