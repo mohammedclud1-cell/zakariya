@@ -362,7 +362,7 @@ opf = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<dc:subject>العلوم – الصف الرابع الابتدائي – القوى والحركة</dc:subject>',
        '<dc:description>%s</dc:description>' % E(L["assignment"]["brief"]),
        '<dc:publisher>%s – %s</dc:publisher>' % (E(c["college"]), E(c["university"])),
-       '<dc:date>2026-12-16</dc:date>',
+       '<dc:date>2026-12-18</dc:date>',
        '<meta property="dcterms:modified">%s</meta>' % now,
        '<meta name="cover" content="cover-img"/>',
        '</metadata><manifest>']
