@@ -374,3 +374,29 @@ function createDiagnosticForm() {
   Logger.log("جدول النتائج: " + ss.getUrl());
   Logger.log("خطوة يدوية: من «الإعدادات ← الاختبارات» تأكد أن «إصدار الدرجات» = «فورًا بعد كل إرسال»، وفعّل إظهار «الإجابات الصحيحة» و«قيم النقاط».");
 }
+
+
+/**
+ * إصلاح الدرجات: يفتح آخر نموذج أنشأه السكربت، ويعطي كل سؤال اختيار من متعدد 5 درجات،
+ * ويتحقق من وجود إجابة صحيحة لكل سؤال، ويكتب المجموع في سجل التنفيذ (يجب أن يكون 100).
+ * الاستخدام: اختر الدالة fixPoints ← تشغيل ← اسمح بالأذونات إن طُلبت.
+ */
+function fixPoints() {
+  var NAME = "بوصلة النوخذة – الاختبار التشخيصي (القوى والحركة)";
+  var files = DriveApp.getFilesByName(NAME), file = null;
+  while (files.hasNext()) { var f = files.next(); if (!file || f.getDateCreated() > file.getDateCreated()) file = f; }
+  if (!file) { Logger.log("لم أجد النموذج باسم: " + NAME); return; }
+  var form = FormApp.openById(file.getId());
+  form.setIsQuiz(true);
+  var items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE), before = 0, total = 0;
+  items.forEach(function (it) {
+    var mc = it.asMultipleChoiceItem();
+    before += mc.getPoints();
+    mc.setPoints(POINTS);
+    total += mc.getPoints();
+    var hasKey = mc.getChoices().some(function (c) { return c.isCorrectAnswer(); });
+    if (!hasKey) Logger.log("⚠️ لا توجد إجابة صحيحة محددة في: " + mc.getTitle());
+  });
+  Logger.log("عدد الأسئلة: " + items.length + " • المجموع قبل الإصلاح: " + before + " • المجموع الآن: " + total);
+  Logger.log("رابط التحرير: " + form.getEditUrl());
+}
