@@ -234,7 +234,7 @@ gform = C.get("google_form_url") or ""
 build.append(page("p08_diagnostic_link.xhtml", "رابط الاختبار التشخيصي", "st",
     "<h1>🔗 رابط الاختبار التشخيصي</h1>" + pub_warn +
     "<h2>النسخة التفاعلية (تصحّح فورًا وتوجّهك إلى مسارك)</h2>" + link_block("ابدأ اختبار بوصلة النوخذة", "diagnostic/index.html", "coral", "diag") +
-    "<h2>نسخة Google Forms</h2>" + ('<p><a class="btn" href="%s">افتح النموذج</a></p><p class="url" dir="ltr">%s</p>' % (E(gform), E(gform)) if gform else
+    "<h2>نسخة Google Forms</h2>" + (link_block("افتح نموذج جوجل", gform, "", "gform") if gform else
     '<p class="note">تُنشأ نسخة Google Forms بالسكربت المرفق (createDiagnosticForm.gs)، ويُضاف رابطها هنا بعد إنشائها.</p>') +
     shot("s04", "04_الاختبار_النتيجة_والتوجيه", "بعد الانتهاء: الدرجة من 100 وجدول المهارات وزر المسار", 600), 8))
 

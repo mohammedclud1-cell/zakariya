@@ -29,7 +29,11 @@ LINKS = [
 
 
 def link(path):
-    return BASE + path
+    return path if path.startswith("http") else BASE + path
+
+
+if C.get("google_form_url"):
+    LINKS.insert(2, ("الاختبار التشخيصي – نسخة نماذج جوجل (Google Forms)", C["google_form_url"]))
 
 
 def pub_note(doc):
