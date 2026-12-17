@@ -79,7 +79,7 @@ tr:nth-child(even) td{background:#F2F8F9}
 .shot img{max-width:100%;max-height:70vh;border-radius:12px;border:3px solid #E6F6F7}
 .shot .cap{font-size:.82em;color:#556670}
 .qr{text-align:center}.qr img{width:120px;height:120px}
-.cover{text-align:center;margin:0;padding:0}.cover img{max-width:100%;max-height:96vh}
+.cover{text-align:center;margin:0;padding:0}.cover img{max-width:100%;max-height:80vh}
 ol,ul{padding-right:1.3em;padding-left:0;margin:.3em 0}
 li{margin:.15em 0}
 details{background:#fff;border:2px solid #E6F6F7;border-radius:12px;margin:.35em 0;padding:.35em .7em}
