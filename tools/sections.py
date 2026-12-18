@@ -27,6 +27,8 @@ LINKS = [
     ("تقييم الهدف النهائي", "goal/quiz.html"),
     ("الخطة التعليمية (PDF)", "plan/lesson-plan.pdf"),
     ("الخطة التعليمية (Word)", "plan/lesson-plan.docx"),
+    ("الكتاب الإلكتروني ePub3 (تنزيل)", "book/little-nokhatha.epub"),
+    ("الكتاب المدرسي الرسمي – العلوم، الصف الرابع، الجزء الثاني (بوابة التعليم الإلكتروني)", "https://www.edunet.bh/e_content/level_1/stage_4/subject_ID_5/Part_2/e_books/SC-G4-P2-2023/SC%20G4%20P2%202023/index.html"),
 ]
 
 
@@ -341,8 +343,67 @@ def sec_references(doc):
             p.paragraph_format.first_line_indent = None
 
 
+def qr_png(url):
+    import io, qrcode
+    q = qrcode.QRCode(border=2, box_size=8); q.add_data(url); q.make(fit=True)
+    b = io.BytesIO(); q.make_image(fill_color="#0B3C5D", back_color="white").save(b); b.seek(0)
+    return b
+
+
+def add_qr_table(document, size=10, per_row=2, widths=(0.8, 5.3, 2.6), qr_cm=2.3):
+    """جدول كل الروابط مع رمز QR لكل رابط (يُستخدم في التوثيق والخطة)."""
+    from docx.shared import Cm, Pt, RGBColor
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    items = [(lab, link(u)) for lab, u in LINKS]
+    import math
+    widths = list(widths) * per_row
+    nrows = math.ceil(len(items) / per_row)
+    t = document.add_table(rows=1 + nrows, cols=3 * per_row)
+    t.style = "Table Grid"
+    tblPr = t._tbl.tblPr
+    tblPr.append(OxmlElement("w:bidiVisual"))
+    lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+    t.autofit = False
+    for gc, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths): gc.set(qn("w:w"), str(int(w * 567)))
+
+    def para(cell, text, bold=False, rtl=True, color=None, sz=size, align=None, first=False):
+        pp = cell.paragraphs[0] if first else cell.add_paragraph()
+        if rtl:
+            pPr = pp._p.get_or_add_pPr(); bd = OxmlElement("w:bidi"); pPr.append(bd)
+        if align is not None: pp.alignment = align
+        r = pp.add_run(text); r.bold = bold; r.font.size = Pt(sz); r.font.name = "Arial"
+        rPr = r._r.get_or_add_rPr()
+        f = OxmlElement("w:rFonts"); f.set(qn("w:cs"), "Arial"); f.set(qn("w:ascii"), "Arial"); f.set(qn("w:hAnsi"), "Arial"); rPr.append(f)
+        if rtl:
+            rPr.append(OxmlElement("w:rtl")); cs = OxmlElement("w:szCs"); cs.set(qn("w:val"), str(int(sz * 2))); rPr.append(cs)
+            if bold: rPr.append(OxmlElement("w:bCs"))
+        if color: r.font.color.rgb = RGBColor.from_string(color)
+        return pp
+
+    for r_ in t.rows:
+        trPr = r_._tr.get_or_add_trPr(); trPr.append(OxmlElement("w:cantSplit"))
+        for c_, w in zip(r_.cells, widths): c_.width = Cm(w)
+    hdr = t.rows[0]
+    trPr = hdr._tr.get_or_add_trPr(); th = OxmlElement("w:tblHeader"); trPr.append(th)
+    for c_, txt in zip(hdr.cells, ["م", "الرابط", "رمز QR"] * per_row):
+        para(c_, txt, bold=True, first=True, align=WD_ALIGN_PARAGRAPH.CENTER, color="FFFFFF")
+        sh = OxmlElement("w:shd"); sh.set(qn("w:val"), "clear"); sh.set(qn("w:fill"), "0B3C5D"); c_._tc.get_or_add_tcPr().append(sh)
+    for i, (lab, u) in enumerate(items, 1):
+        row = t.rows[1 + (i - 1) // per_row]; k = 3 * ((i - 1) % per_row)
+        c0, c1, c2 = row.cells[k], row.cells[k + 1], row.cells[k + 2]
+        para(c0, str(i), first=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+        para(c1, lab, bold=True, first=True)
+        para(c1, u, rtl=False, color="1B7F8C", sz=size - 2, align=WD_ALIGN_PARAGRAPH.LEFT)
+        pq = c2.paragraphs[0]; pq.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pq.add_run().add_picture(qr_png(u), width=Cm(qr_cm))
+    return t
+
+
 def sec_links(doc):
-    doc.h("روابط الأدوات (كل رابط في سطر مستقل)", 2)
+    doc.pagebreak()
+    doc.h("جميع الروابط ورموز QR", 2)
     pub_note(doc)
-    for lab, u in LINKS:
-        doc.url(lab + ":", link(u))
+    doc.p("كل روابط المشروع في جدول واحد؛ لكل رابط رمز QR يمكن مسحه بكاميرا الهاتف لفتحه مباشرة.")
+    add_qr_table(doc.d)

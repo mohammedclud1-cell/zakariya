@@ -278,11 +278,12 @@ for n, pid in enumerate(["path1", "path2", "path3"]):
     build.append(page("p%d_%s.xhtml" % (11 + n, pid), p["name"], "st", body, 11 + n))
 
 # 14 الروابط
-build.append(page("p14_links.xhtml", "الروابط بين المسارات وإلى نشاط الهدف", "st",
-    "<h1>🔗 الروابط بين المسارات وإلى الهدف</h1>" + pub_warn +
+build.append(page("p14_links.xhtml", "جميع الروابط ورموز QR", "st",
+    "<h1>🔗 الروابط ورموز QR</h1>" + pub_warn +
     '<div class="card"><h2>داخل الكتاب</h2><p><a class="btn p1" href="p11_path1.xhtml">ميناء القوى</a><a class="btn p2" href="p12_path2.xhtml">عرض البحر</a><a class="btn p3" href="p13_path3.xhtml">هيرات اللؤلؤ</a><a class="btn coral" href="p15_goal.xhtml">🎯 نشاط الهدف</a></p>'
     '<p>إن واجهت صعوبة في نشاط الهدف ارجع إلى: <b>ميناء القوى</b> (الدفع والسحب والاتجاه) أو <b>عرض البحر</b> (السرعة والمسافة). وإن أنهيت مسارك مبكرًا جرّب «غوصة الهيرات» للإثراء.</p></div>' +
-    '<div class="card"><h2>الأدوات على الإنترنت</h2>' + "".join(link_block(lab, u) for lab, u in S.LINKS) + "</div>", 14))
+    '<div class="card"><h2>📲 جميع الروابط ورموز QR</h2><p>كل روابط الدرس هنا؛ اضغط الزر، أو امسح رمز QR بكاميرا الهاتف.</p></div>' +
+    "".join('<div class="card"><h2>%d. %s</h2>%s</div>' % (i, E(lab), link_block("افتح الرابط", u, "", "l%02d" % i)) for i, (lab, u) in enumerate(S.LINKS, 1)), 14))
 
 # 15 واجهة الهدف
 build.append(page("p15_goal.xhtml", "واجهة الهدف", "st",

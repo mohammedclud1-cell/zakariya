@@ -235,10 +235,9 @@ para("")
 para("المسارات الثلاثة قبل الدرس ومهاراتها (مرتبطة بالاختبار التشخيصي)", True, 13)
 rtl_table([["المسار", "الدرجة", "المهارات (من مهارات الاختبار التشخيصي)"]] + [[p_["name"], p_["band"], "\n".join("%d. %s" % (i + 1, x) for i, x in enumerate(p_["skills"]))] for p_ in P], [5, 4, 15])
 para("")
-para("روابط الأدوات (كل رابط في سطر مستقل)", True, 13)
-for lab, u in S.LINKS:
-    para(lab + ":", True, 10)
-    q = d.add_paragraph(); r = q.add_run(S.link(u)); r.font.size = Pt(10)
+para("جميع الروابط ورموز QR", True, 13)
+para("كل روابط الدرس في جدول واحد؛ امسح رمز QR بكاميرا الهاتف لفتح الرابط مباشرة.", False, 10)
+S.add_qr_table(d, 9.5, per_row=2, widths=(0.8, 8.6, 3.0), qr_cm=2.6)
 
 out = ROOT / "07_الخطة_التعليمية/الخطة_التعليمية_القوى_والحركة.docx"
 d.save(out)
