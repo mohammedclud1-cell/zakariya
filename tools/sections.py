@@ -26,6 +26,7 @@ LINKS = [
     ("بطاقة الميدان (علامة الواقع المعزز) للطباعة", "marker/index.html"),
     ("تقييم الهدف النهائي", "goal/quiz.html"),
     ("الخطة التعليمية (PDF)", "plan/lesson-plan.pdf"),
+    ("الخطة التعليمية (Word)", "plan/lesson-plan.docx"),
 ]
 
 
